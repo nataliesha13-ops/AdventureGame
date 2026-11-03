@@ -3,8 +3,13 @@ namespace AdventureGame;
 public class Player
 {
 	private Room _currentRoom;
+
 	public Room CurrentRoom => _currentRoom;
-	public Item? HeldItem { get; private set; }
+
+	private readonly List<Item> _inventory = new();
+
+	public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
+
 	public Player(Room startingRoom)
 	{
 		_currentRoom = startingRoom ??
@@ -36,6 +41,7 @@ public class Player
 		message = $"You move {normalized} to {_currentRoom.Name}.";
 		return true;
 	}
+
 	public bool TryTake(string? itemName, out string message)
 	{
 		string target = itemName?.Trim() ?? "";
@@ -46,29 +52,63 @@ public class Player
 			return false;
 		}
 
-		Item? available = CurrentRoom.Item;
+		Item? available = CurrentRoom.FindItem(target);
 
-		if (available is null ||
-				!string.Equals(
-						available.Name,
-						target,
-						StringComparison.OrdinalIgnoreCase))
+		if (available is null)
 		{
 			message = $"There is no {target} in {CurrentRoom.Name}.";
 			return false;
 		}
 
-		if (HeldItem is not null)
+		bool alreadyCarried = _inventory.Exists(item =>
+				string.Equals(
+						item.Name,
+						available.Name,
+						StringComparison.OrdinalIgnoreCase));
+
+		if (alreadyCarried)
 		{
-			message = $"You are already carrying {HeldItem.Name}.";
+			message = $"You are already carrying {available.Name}.";
 			return false;
 		}
 
-		CurrentRoom.RemoveItem();
+		CurrentRoom.RemoveItem(available);
 
-		HeldItem = available;
+		_inventory.Add(available);
 
 		message = $"You take the {available.Name}.";
+		return true;
+	}
+
+	public bool TryDrop(string? itemName, out string message)
+	{
+		string target = itemName?.Trim() ?? "";
+
+		if (target.Length == 0)
+		{
+			message = "Specify the item you want to drop.";
+			return false;
+		}
+
+		int matchIndex = _inventory.FindIndex(item =>
+				string.Equals(
+						item.Name,
+						target,
+						StringComparison.OrdinalIgnoreCase));
+
+		if (matchIndex < 0)
+		{
+			message = $"You are not carrying {target}.";
+			return false;
+		}
+
+		Item item = _inventory[matchIndex];
+
+		CurrentRoom.PlaceItem(item);
+
+		_inventory.RemoveAt(matchIndex);
+
+		message = $"You drop the {item.Name}.";
 		return true;
 	}
 }
