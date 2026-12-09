@@ -10,7 +10,7 @@ Proyecto de consola para COMP2400, reconstruido siguiendo las lecciones 01–10 
 ## Clonar, compilar y ejecutar
 
 ```powershell
-git clone <URL-del-repositorio>
+git clone https://github.com/nataliesha13-ops/AdventureGame.git
 cd AdventureGame
 dotnet restore AdventureGame.slnx
 dotnet build AdventureGame.slnx --no-restore
@@ -97,9 +97,8 @@ RTM.MD                      Matriz de trazabilidad del GDD
 
 ## Ramas e historial
 
-- `lesson-03-darkness-grue` y `lesson-04-command-refactoring` conservan los checkpoints previos.
-- `feature/lessons-05-10-capstone` contiene la reconstrucción acumulativa y sus pruebas.
-- `lesson-10-treasure-victory` conserva el checkpoint final de implementación.
+- `lesson-03-darkness-grue` y `lesson-04-command-refactoring` conservan checkpoints de esas lecciones.
+- `feature/lessons-05-10-capstone` y `lesson-10-treasure-victory` conservan el checkpoint acumulativo del capstone.
 - `main` integra el capstone, esta guía, el RTM y CI.
 
-Estas ramas están en el repositorio local. No hay un remoto configurado; publica el repositorio en GitHub y configura su visibilidad antes de entregar el enlace del curso.
+Todas estas ramas están publicadas en [GitHub](https://github.com/nataliesha13-ops/AdventureGame). El repositorio es público.
