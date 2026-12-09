@@ -15,7 +15,7 @@ cd AdventureGame
 dotnet restore AdventureGame.slnx
 dotnet build AdventureGame.slnx --no-restore
 dotnet test AdventureGame.slnx --no-build
-dotnet run --project src/AdventureGame/AdventureGame.csproj
+dotnet run
 ```
 
 La aplicación inicia en **Entrance**. Los comandos no distinguen mayúsculas de minúsculas:
@@ -89,7 +89,8 @@ En Inner Hall, el primer `OPEN TREASURE CHEST` falla porque falta la llave y `TA
 
 ```text
 AdventureGame.slnx
-src/AdventureGame/          Aplicación de consola
+AdventureGame.csproj       Aplicación de consola (ejecutable desde la raíz)
+src/AdventureGame/          Código fuente del juego
 tests/AdventureGame.Tests/  Pruebas xUnit
 RTM.MD                      Matriz de trazabilidad del GDD
 ```
