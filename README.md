@@ -94,4 +94,11 @@ tests/AdventureGame.Tests/  Pruebas xUnit
 RTM.MD                      Matriz de trazabilidad del GDD
 ```
 
-El historial local conserva las lecciones 03 y 04 previas y añade hitos de implementación. Las ramas de lecciones son locales; publica el repositorio en GitHub y configura su visibilidad antes de entregar el enlace del curso.
+## Ramas e historial
+
+- `lesson-03-darkness-grue` y `lesson-04-command-refactoring` conservan los checkpoints previos.
+- `feature/lessons-05-10-capstone` contiene la reconstrucción acumulativa y sus pruebas.
+- `lesson-10-treasure-victory` conserva el checkpoint final de implementación.
+- `main` integra el capstone, esta guía, el RTM y CI.
+
+Estas ramas están en el repositorio local. No hay un remoto configurado; publica el repositorio en GitHub y configura su visibilidad antes de entregar el enlace del curso.
